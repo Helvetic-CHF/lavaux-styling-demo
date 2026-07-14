@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Lavaux Styling — Stilrichtung C: Atelier am See</title>
+<style>
+  :root{
+    --linen:#F7F5EF;
+    --paper:#FFFFFF;
+    --ink:#33362F;
+    --vine:#5A6B4D;
+    --vine-deep:#42513A;
+    --rose:#C99A8C;
+    --sand:#E9E4D8;
+    --mut:#7C7F74;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--linen);color:var(--ink);line-height:1.7;overflow-x:hidden;
+  }
+  .hand{font-family:'Snell Roundhand','Brush Script MT','Segoe Script',cursive}
+  .sans{font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif}
+
+  /* ————— Nav ————— */
+  nav{
+    position:sticky;top:0;z-index:60;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 5vw;background:rgba(247,245,239,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--sand);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand img{width:42px;height:42px;border-radius:50%}
+  .brand b{font-weight:400;font-size:1.05rem;letter-spacing:.1em}
+  .brand .hand{display:block;font-size:.95rem;color:var(--vine);line-height:1}
+  nav ul{display:flex;gap:24px;list-style:none;font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif;font-size:.82rem;letter-spacing:.08em}
+  nav ul a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px;transition:border-color .3s}
+  nav ul a:hover,nav ul a:focus-visible{border-color:var(--rose);outline:none}
+  @media(max-width:900px){nav ul{display:none}}
+  .nav-tools{display:flex;align-items:center;gap:14px}
+  .lang{display:flex;font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem}
+  .lang button{background:none;border:none;color:var(--mut);font:inherit;padding:3px 7px;cursor:pointer}
+  .lang button.active{color:var(--vine);font-weight:700;text-decoration:underline}
+  .lang button:focus-visible{outline:2px solid var(--vine);outline-offset:2px}
+  .btn{
+    display:inline-block;background:var(--vine);color:#fff;text-decoration:none;
+    font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif;font-size:.82rem;letter-spacing:.1em;
+    padding:13px 28px;border-radius:999px;transition:background .3s,transform .3s;
+  }
+  .btn:hover,.btn:focus-visible{background:var(--vine-deep);transform:translateY(-2px);outline:none}
+  .btn.rose{background:var(--rose)}
+  .btn.rose:hover{background:#B5806F}
+
+  /* ————— Hero: polaroid collage ————— */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:70px 5vw 90px;max-width:1300px;margin:0 auto}
+  @media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:44px}}
+  .hero-copy .eyebrow{font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--vine);margin-bottom:16px}
+  .hero-copy h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.12;text-wrap:balance}
+  .hero-copy h1 .hand{font-size:1.15em;color:var(--rose)}
+  .hero-copy p{margin:22px 0 30px;color:#565A50;max-width:32em}
+  .hero-rating{margin-top:26px;font-family:'Avenir Next',Arial,sans-serif;font-size:.85rem;color:var(--mut)}
+  .hero-rating .stars{color:var(--rose);font-size:1.05rem;letter-spacing:.12em}
+  .collage{position:relative;height:560px}
+  @media(max-width:920px){.collage{height:480px}}
+  .pol{
+    position:absolute;background:#fff;padding:12px 12px 44px;
+    box-shadow:0 14px 34px rgba(51,54,47,.18);
+    transition:transform .5s cubic-bezier(.2,.75,.3,1.4),box-shadow .5s;
+  }
+  .pol img{display:block;width:100%;height:100%;object-fit:cover}
+  .pol figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:'Snell Roundhand','Brush Script MT',cursive;font-size:1.05rem;color:#565A50}
+  .pol:hover{transform:scale(1.06) rotate(0deg)!important;box-shadow:0 22px 48px rgba(51,54,47,.28);z-index:5}
+  .pol.p1{width:52%;height:62%;top:0;left:2%;transform:rotate(-4deg)}
+  .pol.p2{width:44%;height:52%;top:8%;right:0;transform:rotate(3.5deg)}
+  .pol.p3{width:46%;height:48%;bottom:0;left:14%;transform:rotate(2deg)}
+  .pol.p4{width:34%;height:40%;bottom:4%;right:6%;transform:rotate(-3deg)}
+
+  /* ————— Ribbon ————— */
+  .ribbon{background:var(--vine);color:#F2F1E8;padding:18px 5vw;text-align:center;font-family:'Avenir Next',Arial,sans-serif;font-size:.88rem;letter-spacing:.06em}
+  .ribbon b{color:#fff}
+  .ribbon a{color:#fff}
+
+  /* ————— Sections ————— */
+  section{padding:92px 5vw}
+  .sec-head{max-width:680px;margin:0 auto 56px;text-align:center}
+  .sec-head .eyebrow{font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--vine);margin-bottom:12px}
+  .sec-head h2{font-weight:400;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.15;text-wrap:balance}
+  .sec-head h2 .hand{color:var(--rose)}
+  .sec-head p{color:#565A50;margin-top:14px}
+
+  /* ————— Story ————— */
+  .story{background:var(--paper);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+  .story-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;max-width:1150px;margin:0 auto}
+  @media(max-width:880px){.story-grid{grid-template-columns:1fr}}
+  .story-img{position:relative}
+  .story-img img{width:100%;border-radius:4px;box-shadow:0 20px 50px rgba(51,54,47,.2)}
+  .story-img .stamp{
+    position:absolute;top:-24px;right:-14px;width:110px;height:110px;border-radius:50%;
+    background:var(--rose);color:#fff;display:grid;place-items:center;text-align:center;
+    font-family:'Avenir Next',Arial,sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+    transform:rotate(8deg);padding:12px;line-height:1.5;box-shadow:0 10px 24px rgba(51,54,47,.25);
+  }
+  .story-txt h2{font-weight:400;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.16;margin-bottom:20px;text-wrap:balance}
+  .story-txt p{color:#565A50;margin-bottom:14px}
+  .story-txt .hand{font-size:1.5rem;color:var(--vine);margin-top:18px}
+  .milestones{list-style:none;margin-top:26px;border-left:2px solid var(--sand);padding-left:22px;display:grid;gap:14px}
+  .milestones li{position:relative;font-size:.95rem;color:#565A50}
+  .milestones li::before{content:'';position:absolute;left:-27px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+  .milestones b{color:var(--ink);font-weight:700;font-family:'Avenir Next',Arial,sans-serif;font-size:.8rem;letter-spacing:.08em}
+
+  /* ————— Services ————— */
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;max-width:1150px;margin:0 auto}
+  .svc-card{
+    background:var(--paper);border:1px solid var(--sand);border-radius:6px;padding:30px 26px;
+    display:flex;flex-direction:column;gap:10px;transition:transform .4s,box-shadow .4s;
+  }
+  .svc-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(51,54,47,.14)}
+  .svc-card .ico{font-size:1.6rem;color:var(--vine)}
+  .svc-card h3{font-weight:400;font-size:1.3rem}
+  .svc-card ul{list-style:none;margin-top:6px}
+  .svc-card li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--sand);font-size:.92rem;color:#565A50}
+  .svc-card li span:last-child{font-family:'Avenir Next',Arial,sans-serif;font-size:.85rem;color:var(--vine-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .svc-card .mini{font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem;color:var(--mut)}
+
+  /* ————— Tilt gallery (3D) ————— */
+  .gallery{background:var(--paper);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+  .tilt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:1150px;margin:0 auto;perspective:900px}
+  .tilt{position:relative;height:320px;border-radius:6px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out;cursor:pointer}
+  .tilt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0)}
+  .tilt .tag{
+    position:absolute;left:14px;bottom:12px;background:rgba(247,245,239,.92);color:var(--ink);
+    font-family:'Avenir Next',Arial,sans-serif;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;
+  }
+  .gallery-note{text-align:center;margin-top:22px;font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+
+  /* ————— Reviews: speech bubbles ————— */
+  .rev-intro{display:flex;justify-content:center;align-items:baseline;gap:16px;margin-bottom:48px;flex-wrap:wrap}
+  .rev-intro .n{font-size:3.4rem;color:var(--vine)}
+  .rev-intro .stars{color:var(--rose);font-size:1.25rem;letter-spacing:.15em}
+  .rev-intro .t{font-family:'Avenir Next',Arial,sans-serif;font-size:.8rem;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}
+  .bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;max-width:1150px;margin:0 auto}
+  .bubble{position:relative;background:var(--paper);border:1px solid var(--sand);border-radius:14px;padding:28px 26px;box-shadow:0 10px 26px rgba(51,54,47,.08)}
+  .bubble::after{
+    content:'';position:absolute;bottom:-11px;left:38px;width:20px;height:20px;
+    background:var(--paper);border-right:1px solid var(--sand);border-bottom:1px solid var(--sand);
+    transform:rotate(45deg);
+  }
+  .bubble p{font-style:italic;color:#565A50}
+  .bubble .who{display:flex;align-items:center;gap:10px;margin-top:36px;font-family:'Avenir Next',Arial,sans-serif;font-size:.8rem}
+  .bubble .ava{width:34px;height:34px;border-radius:50%;background:var(--vine);color:#fff;display:grid;place-items:center;font-weight:700}
+  .bubble .who .stars{color:var(--rose);font-size:.8rem}
+
+  /* ————— Contact ————— */
+  .contact{background:var(--vine);color:#F2F1E8}
+  .contact .sec-head .eyebrow{color:#D9CBA6}
+  .contact .sec-head h2{color:#fff}
+  .c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:44px;max-width:1100px;margin:0 auto}
+  .c-grid h3{font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#D9CBA6;margin-bottom:14px}
+  .c-grid p,.c-grid td{font-size:.96rem;color:#F2F1E8}
+  .c-grid a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  table.hours{width:100%;border-collapse:collapse}
+  table.hours td{padding:8px 0;border-bottom:1px solid rgba(242,241,232,.22);font-variant-numeric:tabular-nums}
+  table.hours td:last-child{text-align:right;color:#D9D6C8}
+  table.hours tr.today td{color:#fff;font-weight:700}
+  .c-cta{text-align:center;margin-top:56px}
+  .c-cta .btn{background:#fff;color:var(--vine-deep)}
+  .c-cta .btn:hover{background:var(--sand)}
+
+  footer{background:var(--vine-deep);color:#C9CEBE;padding:30px 5vw;text-align:center;font-family:'Avenir Next',Arial,sans-serif;font-size:.74rem;line-height:2}
+  footer .note{text-transform:uppercase;letter-spacing:.28em;font-size:.62rem;color:#D9CBA6}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .pol{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">
+    <img src="../assets/logo.jpg" alt="LS Monogramm">
+    <span><b>LAVAUX STYLING</b><span class="hand">chez Mélanie</span></span>
+  </a>
+  <ul>
+    <li><a href="#story">Mélanie</a></li>
+    <li><a href="#services">Services &amp; Preise</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#stimmen">Kundinnen</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="nav-tools">
+    <div class="lang" role="group" aria-label="Sprache">
+      <button class="active" type="button">DE</button>
+      <button type="button" title="Demo: nur Deutsch aktiv">FR</button>
+      <button type="button" title="Demo: nur Deutsch aktiv">EN</button>
+    </div>
+    <a class="btn" href="https://www.lavaux-styling.ch/book-online" target="_blank" rel="noopener">Termin buchen</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy reveal">
+    <p class="eyebrow">Coiffure &amp; Bien-être · Grandvaux</p>
+    <h1>Schöne Haare beginnen<br>mit <span class="hand">Zeit für sich.</span></h1>
+    <p>Bei Mélanie De Icco bekommen Sie beides: 25 Jahre Coiffeur-Handwerk für die ganze Familie — und eine Stunde Ruhe mit Blick über den Genfersee, mit Kaffee oder Apéro serviert.</p>
+    <a class="btn rose" href="https://www.lavaux-styling.ch/book-online" target="_blank" rel="noopener">Jetzt Termin buchen</a>
+    <p class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span>&nbsp; 5,0 von 5 — 109 Google-Bewertungen</p>
+  </div>
+  <div class="collage reveal" aria-label="Fotocollage aus dem Salon">
+    <figure class="pol p1"><img src="../assets/lavaux-17.jpg" alt="Mélanie bei der Arbeit vor dem Panoramafenster"><figcaption>im Atelier, Grandvaux</figcaption></figure>
+    <figure class="pol p2"><img src="../assets/lavaux-13.jpg" alt="Halboffene Brautfrisur mit Blüten"><figcaption>Brautfrisur</figcaption></figure>
+    <figure class="pol p3"><img src="../assets/lavaux-05.jpg" alt="Terrasse mit Genfersee-Panorama"><figcaption>die Aussicht</figcaption></figure>
+    <figure class="pol p4"><img src="../assets/lavaux-31.jpg" alt="Zwei Jungs nach dem Haarschnitt"><figcaption>auch für die Kleinen</figcaption></figure>
+  </div>
+</header>
+
+<div class="ribbon"><b>Willkommensangebot:</b> Neukundinnen erhalten −20 % auf Schnitt &amp; Brushing · <a href="https://www.lavaux-styling.ch/book-online" target="_blank" rel="noopener">online buchen</a> oder <a href="tel:+41788543083">078 854 30 83</a></div>
+
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-img reveal">
+      <img src="../assets/lavaux-11.jpg" alt="Mélanie De Icco schneidet einer Kundin die Haare, im Hintergrund der See">
+      <div class="stamp">25 Jahre Handwerk</div>
+    </div>
+    <div class="story-txt reveal">
+      <p class="eyebrow" style="font-family:'Avenir Next',Arial,sans-serif;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--vine);margin-bottom:12px">Die Geschichte</p>
+      <h2>Von Zürich an den Genfersee — die Kundinnen kamen mit</h2>
+      <p>Mélanie De Icco hat zwei Salons aufgebaut, in Lausanne und in Zürich. 2023 folgte ihr Herzensprojekt: ein Atelier mitten im UNESCO-Welterbe Lavaux, wo Handwerk und Erholung zusammenkommen.</p>
+      <p>Das Schönste daran? Viele Stammkundinnen reisen ihr bis heute quer durch die Schweiz nach — die Bewertungen erzählen davon.</p>
+      <ul class="milestones">
+        <li><b>LAUSANNE &amp; ZÜRICH</b><br>Aufbau zweier eigener Salons, anspruchsvolle Stammkundschaft</li>
+        <li><b>SEIT 2023 — GRANDVAUX</b><br>Lavaux Styling: Coiffure &amp; Bien-être mit Seeblick</li>
+        <li><b>HEUTE</b><br>5,0 Sterne bei 109 Google-Bewertungen · Beratung auf Deutsch, Französisch &amp; Englisch</li>
+      </ul>
+      <p class="hand">« A time for yourself »</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Für die ganze Familie</p>
+    <h2>Services &amp; <span class="hand">ehrliche</span> Preise</h2>
+    <p>Alle Behandlungen mit transparenter Dauer und festem Rahmen — direkt online buchbar.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <span class="ico" aria-hidden="true">✂</span>
+      <h3>Schnitt &amp; Styling</h3>
+      <ul>
+        <li><span>Coupe Femme + Brushing</span><span>69–99 CHF</span></li>
+        <li><span>Shampoing + Brushing</span><span>49–69 CHF</span></li>
+        <li><span>Coupe Homme</span><span>49 CHF</span></li>
+        <li><span>Coupe Enfant (bis 14 J.)</span><span>27–47 CHF</span></li>
+      </ul>
+      <span class="mini">45 Min. – 1 Std.</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="ico" aria-hidden="true">🎨</span>
+      <h3>Farbe &amp; Mèches</h3>
+      <ul>
+        <li><span>Couleur + Coupe + Brushing</span><span>146–176 CHF</span></li>
+        <li><span>Couleur + Brushing</span><span>109–139 CHF</span></li>
+        <li><span>Mèches + Coupe</span><span>167–237 CHF</span></li>
+        <li><span>Ombré + Coupe</span><span>167–237 CHF</span></li>
+      </ul>
+      <span class="mini">Goldwell &amp; Elumen · 1¾ – 3 Std.</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="ico" aria-hidden="true">✨</span>
+      <h3>KERASILK Keratin</h3>
+      <ul>
+        <li><span>Kératine + Brushing</span><span>290–450 CHF</span></li>
+        <li><span>Kératine + Coupe + Brushing</span><span>369–557 CHF</span></li>
+      </ul>
+      <span class="mini">Seidig glatt für Monate · 3½ – 4 Std.</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="ico" aria-hidden="true">💍</span>
+      <h3>Hochzeit &amp; Fest</h3>
+      <ul>
+        <li><span>Coiffure de Mariage</span><span>137 CHF</span></li>
+        <li><span>Probetermin (Essai)</span><span>80 CHF</span></li>
+        <li><span>Coiffure de Soirée</span><span>109 CHF</span></li>
+      </ul>
+      <span class="mini">Mit Beratung zu Kleid &amp; Stil · je 1 Std.</span>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galerie">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Aus dem Atelier</p>
+    <h2>Arbeiten, die <span class="hand">Freude</span> machen</h2>
+    <p>Bewegen Sie die Maus über ein Bild — die Karten neigen sich Ihnen in 3D entgegen.</p>
+  </div>
+  <div class="tilt-grid">
+    <div class="tilt reveal"><img src="../assets/lavaux-08.jpg" alt="Lange geflochtene Brautfrisur mit Schleier"><span class="tag">Mariage</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-25.jpg" alt="Aschblondes Balayage im Freien"><span class="tag">Balayage</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-06.jpg" alt="Geflochtene dunkle Hochsteckfrisur"><span class="tag">Soirée</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-19.jpg" alt="Frischer Stufenschnitt in Blond"><span class="tag">Coupe</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-28.jpg" alt="KERASILK Vorher-Nachher"><span class="tag">Kerasilk</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-30.jpg" alt="Drei Varianten eines eleganten Chignons"><span class="tag">Chignon</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-26.jpg" alt="Kupferfarbene Wellen"><span class="tag">Couleur</span></div>
+    <div class="tilt reveal"><img src="../assets/lavaux-12.jpg" alt="Brautfrisur mit Haarschmuck"><span class="tag">Mariage</span></div>
+  </div>
+  <p class="gallery-note">3D-Tilt: Maus über die Bilder bewegen</p>
+</section>
+
+<section id="stimmen">
+  <div class="rev-intro reveal">
+    <span class="n">5,0</span>
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <span class="t">109 Google-Bewertungen · Juli 2026</span>
+  </div>
+  <div class="bubbles">
+    <div class="bubble reveal">
+      <p>«Auch wenn der Salon nicht mehr in Zürich ist, fahre ich immer wieder gerne nach Grandvaux. Mélanies Arbeit ist einfach einzigartig — perfekte Beratung.»</p>
+      <div class="who"><span class="ava" aria-hidden="true">D</span><span>Dilan G.<br><span class="stars" aria-hidden="true">★★★★★</span></span></div>
+    </div>
+    <div class="bubble reveal">
+      <p>«Mein erster Besuch — und ich war wirklich begeistert. Mélanie ist einfach bezaubernd, man fühlt sich vom ersten Moment an wohl und bestens betreut.»</p>
+      <div class="who"><span class="ava" aria-hidden="true">S</span><span>S. Rai<br><span class="stars" aria-hidden="true">★★★★★</span></span></div>
+    </div>
+    <div class="bubble reveal">
+      <p>«Eine talentierte und leidenschaftliche Expertin! Sie versteht sofort, was man sich wünscht, und passt ihre Beratung perfekt an.»</p>
+      <div class="who"><span class="ava" aria-hidden="true">L</span><span>Laure Chappuis<br><span class="stars" aria-hidden="true">★★★★★</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Kontakt &amp; Öffnungszeiten</p>
+    <h2>Kommen Sie vorbei — der See wartet</h2>
+  </div>
+  <div class="c-grid reveal">
+    <div>
+      <h3>Adresse</h3>
+      <p>Lavaux Styling Coiffure &amp; Bien-être<br>Chemin de la Criblette 7<br>1091 Grandvaux</p>
+      <p style="margin-top:12px;font-size:.85rem;color:#D9D6C8">Gratis Parkplätze vor dem Salon<br>8 Minuten von Lausanne</p>
+    </div>
+    <div>
+      <h3>Erreichbar</h3>
+      <p>Telefon: <a href="tel:+41788543083">+41 78 854 30 83</a></p>
+      <p style="margin-top:10px">E-Mail: <a href="mailto:melanie@lavaux-styling.ch">melanie@lavaux-styling.ch</a></p>
+      <p style="margin-top:12px;font-size:.85rem;color:#D9D6C8">Beratung auf Deutsch, Französisch &amp; Englisch</p>
+    </div>
+    <div>
+      <h3>Öffnungszeiten</h3>
+      <table class="hours">
+        <tr data-day="1"><td>Montag</td><td>08:00–19:00</td></tr>
+        <tr data-day="2"><td>Dienstag</td><td>08:00–13:00</td></tr>
+        <tr data-day="3"><td>Mittwoch</td><td>08:00–19:00</td></tr>
+        <tr data-day="4"><td>Donnerstag</td><td>08:00–19:00</td></tr>
+        <tr data-day="5"><td>Freitag</td><td>08:00–19:00</td></tr>
+        <tr data-day="6"><td>Samstag</td><td>08:00–16:00</td></tr>
+        <tr data-day="0"><td>Sonntag</td><td>geschlossen</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="c-cta reveal"><a class="btn" href="https://www.lavaux-styling.ch/book-online" target="_blank" rel="noopener">Termin online buchen</a></div>
+</section>
+
+<footer>
+  <p class="note">Designkonzept · Stilrichtung C «Atelier am See» · keine Live-Site</p>
+  <p>Erstellt als Gesprächsgrundlage für Lavaux Styling, Grandvaux — Fotos: lavaux-styling.ch · Bewertungen: Google (5,0 / 109, Juli 2026)</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reveals */
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){e.classList.add('in');});
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  /* 3D tilt gallery */
+  if (!reduce) {
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'rotateY(' + (x*14) + 'deg) rotateX(' + (-y*14) + 'deg) scale(1.03)';
+      });
+      card.addEventListener('pointerleave', function(){
+        card.style.transform = 'rotateY(0) rotateX(0) scale(1)';
+      });
+    });
+  }
+
+  /* Today's hours highlight */
+  var d = new Date().getDay();
+  var row = document.querySelector('table.hours tr[data-day="'+d+'"]');
+  if (row) row.classList.add('today');
+
+  /* Language demo buttons */
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.lang button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>

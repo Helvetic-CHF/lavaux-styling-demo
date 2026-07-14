@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Lavaux Styling — Drei Stilrichtungen zum Entdecken</title>
+<style>
+  :root{--ink:#2B2E33;--gold:#C0973F;--paper:#FBFAF7;--line:#E3DFD4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+  header{text-align:center;padding:64px 5vw 20px}
+  header img{width:64px;height:64px;border-radius:4px;margin-bottom:18px}
+  header p.eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  h1{font-family:'Didot','Bodoni MT',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4.5vw,3rem);text-wrap:balance}
+  header p.sub{max-width:44em;margin:16px auto 0;color:#5B5F66}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:1150px;margin:48px auto;padding:0 5vw;width:100%}
+  a.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+  a.card:hover,a.card:focus-visible{transform:translateY(-6px);box-shadow:0 20px 44px rgba(43,46,51,.14);outline:none}
+  .thumb{height:210px;overflow:hidden;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb span{position:absolute;top:14px;left:14px;background:rgba(43,46,51,.82);color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;padding:7px 13px}
+  .body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:10px}
+  .body h2{font-family:'Didot',Georgia,serif;font-weight:400;font-size:1.45rem}
+  .body p{font-size:.93rem;color:#5B5F66}
+  .body .go{margin-top:auto;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-top:12px}
+  footer{text-align:center;padding:28px 5vw 44px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.75rem;color:#8A8E95;letter-spacing:.06em;line-height:2}
+  .q{text-align:center;font-style:italic;font-size:1.1rem;color:#5B5F66;padding:0 5vw;max-width:40em;margin:0 auto}
+  .q b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo.jpg" alt="Lavaux Styling Monogramm">
+  <p class="eyebrow">Lavaux Styling · Grandvaux</p>
+  <h1>Drei Stilrichtungen — welche gefällt Ihnen?</h1>
+  <p class="sub">Drei bewusst unterschiedliche Ideen für Ihren neuen Online-Auftritt, alle mit Ihren echten Fotos, Preisen und 5,0-Sterne-Bewertungen. Keine davon ist fertig: Kombinieren, verwerfen, kritisieren — daraus entsteht Ihre ideale Website.</p>
+</header>
+
+<div class="cards">
+  <a class="card" href="variante-a/">
+    <div class="thumb"><img src="assets/lavaux-11.jpg" alt="Vorschau Stilrichtung A"><span>Stilrichtung A</span></div>
+    <div class="body">
+      <h2>Lac &amp; Or</h2>
+      <p>Elegant und editorial, in Gold und Anthrazit Ihres Logos. Mit Preiskarten, die sich um 180° drehen.</p>
+      <span class="go">Ansehen →</span>
+    </div>
+  </a>
+  <a class="card" href="variante-b/">
+    <div class="thumb"><img src="assets/lavaux-03.jpg" alt="Vorschau Stilrichtung B"><span>Stilrichtung B</span></div>
+    <div class="body">
+      <h2>Grand Soir</h2>
+      <p>Dunkel, immersiv, glamourös. Mit einem frei drehbaren 360°-Karussell Ihrer Arbeiten.</p>
+      <span class="go">Ansehen →</span>
+    </div>
+  </a>
+  <a class="card" href="variante-c/">
+    <div class="thumb"><img src="assets/lavaux-05.jpg" alt="Vorschau Stilrichtung C"><span>Stilrichtung C</span></div>
+    <div class="body">
+      <h2>Atelier am See</h2>
+      <p>Warm und persönlich: Ihre Geschichte von Zürich ins Lavaux, Polaroid-Collage und 3D-Galerie.</p>
+      <span class="go">Ansehen →</span>
+    </div>
+  </a>
+</div>
+
+<p class="q">Uns interessiert vor allem: <b>Was gefällt Ihnen — und was gar nicht?</b></p>
+
+<footer>
+  Designkonzepte als Gesprächsgrundlage · keine Live-Website<br>
+  Fotos: lavaux-styling.ch · Bewertungen: Google (5,0 / 109)
+</footer>
+</body>
+</html>
